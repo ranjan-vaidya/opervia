@@ -42,3 +42,14 @@ export const MOVEMENT_ACTION_LABELS = Object.freeze({
   ORDER_DISPATCH: "Order Dispatched",
   ORDER_RELEASE: "Reservation Released",
 });
+
+export const ORDER_STATUS_VARIANT = Object.freeze({
+  Draft: "secondary",
+  Submitted: "warning",
+  Approved: "brand",
+  Packed: "brand",
+  Dispatched: "default",
+  Delivered: "success",
+  Rejected: "danger",
+  Cancelled: "danger",
+});
