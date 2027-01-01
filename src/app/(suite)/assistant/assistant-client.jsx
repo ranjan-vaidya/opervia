@@ -34,6 +34,20 @@ const STARTER_PROMPTS = {
   ],
 };
 
+function renderFormattedText(text) {
+  if (!text) return null;
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={idx} className="font-semibold text-slate-900">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 function renderSnapshotPreview(groundedData) {
   if (!Array.isArray(groundedData) || groundedData.length === 0) return null;
   return (
@@ -349,8 +363,13 @@ export default function AssistantClient({ role, companyName }) {
                   )}
 
                   <div className="whitespace-pre-wrap leading-relaxed">
-                    {msg.content ||
-                      (!msg.error && streaming ? "Thinking & querying database..." : "")}
+                    {msg.content
+                      ? msg.role === "assistant"
+                        ? renderFormattedText(msg.content)
+                        : msg.content
+                      : !msg.error && streaming
+                      ? "Thinking & querying database..."
+                      : ""}
                   </div>
 
                   {msg.role === "assistant" && (msg.toolsUsed?.length > 0 || msg.latencyMs !== null) && (
