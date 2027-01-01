@@ -178,6 +178,14 @@ export const idempotencyKeySchema = z
   .max(128, "Idempotency-Key must be at most 128 characters")
   .regex(/^[A-Za-z0-9._:-]+$/, "Invalid Idempotency-Key characters");
 
+export const assistantPromptSchema = z.object({
+  message: z
+    .string()
+    .trim()
+    .min(2, "Please enter a question")
+    .max(500, "Question is too long (max 500 characters)"),
+});
+
 /**
  * Escapes special regex characters for safe case-insensitive substring matching.
  * @param {string} value
