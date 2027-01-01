@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   FiAlertTriangle,
   FiChevronLeft,
@@ -20,6 +21,7 @@ import { Modal } from "@/components/ui/modal";
 import { formatCurrency } from "@/lib/format";
 
 export default function InventoryClient({ role }) {
+  const searchParams = useSearchParams();
   const canCreateProduct = role === "Admin";
   const canAdjustStock = role === "Admin" || role === "Warehouse";
 
@@ -36,7 +38,9 @@ export default function InventoryClient({ role }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [warehouseId, setWarehouseId] = useState("");
-  const [lowStock, setLowStock] = useState(false);
+  const [lowStock, setLowStock] = useState(
+    () => searchParams.get("lowStock") === "true"
+  );
   const [page, setPage] = useState(1);
 
   const [createOpen, setCreateOpen] = useState(false);
