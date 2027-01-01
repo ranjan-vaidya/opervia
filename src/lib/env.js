@@ -24,7 +24,7 @@ export function getOpenRouterConfig() {
     apiKey: process.env.OPENROUTER_API_KEY?.trim() || "",
     model:
       process.env.OPENROUTER_MODEL?.trim() ||
-      "meta-llama/llama-3.3-70b-instruct:free",
+      "nvidia/nemotron-3.5-lightning:free",
     siteUrl: process.env.OPENROUTER_SITE_URL?.trim() || "http://localhost:3000",
     appName: process.env.OPENROUTER_APP_NAME?.trim() || "Opervia",
   };
