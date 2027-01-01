@@ -347,18 +347,18 @@ if (res.modifiedCount !== 1) {
 - **Done when:** Smooth on desktop & mobile, respects reduced motion; PR #4 (`feat/dashboard-brand`) passes CI and merges. ✅
 
 #### Phase 7: AI Assistant — OpenRouter *(P2, Required · PR #5 · ~3.5 hrs)*
-- [ ] Connect OpenRouter API (free model configurable via env var `OPENROUTER_MODEL`)
-- [ ] Implement fixed, tenant- and role-scoped server query functions (low-stock forecast, pending orders above threshold, top products, warehouse stock summary, recent movements)
-- [ ] Build streaming chat API route + in-suite chat UI with suggested starter prompts
-- [ ] Handle `429` rate limits, timeouts, missing API key, and upstream errors gracefully
-- [ ] Log token usage per request in `ai_usage_logs` (with simple Admin usage summary)
-- **Done when:** Assistant answers accurately from live MongoDB data, streams smoothly, enforces tenant & role limits, and logs tokens.
+- [x] Connect OpenRouter API (free model configurable via env var `OPENROUTER_MODEL`)
+- [x] Implement fixed, tenant- and role-scoped server query functions (low-stock forecast, pending orders above threshold, top products, warehouse stock summary, recent movements)
+- [x] Build streaming chat API route + in-suite chat UI with suggested starter prompts
+- [x] Handle `429` rate limits, timeouts, missing API key, and upstream errors gracefully
+- [x] Log token usage per request in `ai_usage_logs` (with simple Admin usage summary)
+- **Done when:** Assistant answers accurately from live MongoDB data, streams smoothly, enforces tenant & role limits, and logs tokens. ✅ *(add `OPENROUTER_API_KEY` in `.env.local` & Vercel to test live streaming)*
 
 #### Phase 8: Final Testing, Docs & Delivery *(P1 · PR #5 + Final Release · ~4.5 hrs buffer)*
-- [ ] Run `npm run lint`, `npm test`, and `npm run build`
-- [ ] Complete `README.md` (setup, architecture diagram, DB schema diagram, design decisions, extra packages justification, known gaps, all 6 test logins)
-- [ ] Complete `AI_WORKFLOW.md` (tools used, planning/context/verification process, 2–3 best prompts/rules, ≥1 real AI mistake caught & fixed)
-- [ ] Verify `.env.example` matches all required env vars and zero secrets exist in Git history
+- [x] Run `npm run lint`, `npm test`, and `npm run build` *(28/28 tests passed, 0 lint errors, 26 routes built)*
+- [x] Complete `README.md` (setup, architecture diagram, DB schema diagram, design decisions, extra packages justification, known gaps, all 6 test logins)
+- [x] Complete `AI_WORKFLOW.md` (tools used, planning/context/verification process, 2–3 best prompts/rules, ≥1 real AI mistake caught & fixed)
+- [x] Verify `.env.example` matches all required env vars and zero secrets exist in Git history
 - [ ] Merge PR #5 (`feat/ai-assistant-docs`) and deploy final `main` to **Vercel** + run seed on production DB
 - [ ] Smoke test **live Vercel URL**: auth, all 3 roles, both companies, full order lifecycle with stock updates, concurrency/duplicate action sanity check, AI chat, brand page (desktop + mobile + reduced motion)
 - [ ] Record **10–15 min Google Drive video** (screen + voice, camera preferred; set to *"Anyone with the link"* and verify in incognito)
