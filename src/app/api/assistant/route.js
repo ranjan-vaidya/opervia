@@ -5,10 +5,14 @@ import { ForbiddenError } from "@/lib/errors";
 import { assistantPromptSchema } from "@/lib/validation";
 import { logAiUsage, routeAssistantQuestion } from "@/services/ai-tools";
 
-const REQUEST_TIMEOUT_MS = 25_000;
+const REQUEST_TIMEOUT_MS = 35_000;
 
 function isPlaceholderKey(key) {
   return !key || key.includes("replace-with-your-key");
+}
+
+function supportsDisableReasoning(model) {
+  return /nemotron/i.test(model || "");
 }
 
 function encodeEvent(payload) {
@@ -70,7 +74,8 @@ export const POST = withApiHandler(async (req) => {
     "1. Answer ONLY using the LIVE_DATABASE_SNAPSHOT JSON provided below. Never invent SKUs, order numbers, quantities, or currency figures.",
     "2. If a number or record is not in the snapshot, say so clearly.",
     "3. Format currency in INR (₹) when amounts are present. Keep answers concise, crisp, and actionable using bullet points.",
-    `4. Never reference or speculate about other companies.`,
+    "4. Never echo raw JSON back to the user. Reply naturally in plain text.",
+    `5. Never reference or speculate about other companies.`,
     "",
     `LIVE_DATABASE_SNAPSHOT (${routed.toolsUsed.join(", ")}):`,
     JSON.stringify(routed.results),
@@ -95,7 +100,10 @@ export const POST = withApiHandler(async (req) => {
         stream: true,
         stream_options: { include_usage: true },
         temperature: 0.2,
-        max_tokens: 1500,
+        max_tokens: 900,
+        ...(supportsDisableReasoning(config.model)
+          ? { reasoning: { enabled: false } }
+          : {}),
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: message },
