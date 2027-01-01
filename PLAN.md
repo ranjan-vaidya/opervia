@@ -309,21 +309,21 @@ if (res.modifiedCount !== 1) {
 - **Done when:** Fast on seeded data; cross-tenant read/write blocked; PR #2 (`feat/database-inventory`) passes CI and merges.
 
 #### Phase 4: Orders & Stock Engine *(P0 — MOST IMPORTANT · PR #3 · ~6 hrs)*
-- [ ] Retail store customers CRUD + search
-- [ ] Multi-product order creation (`Draft`) with explicit `warehouseId` per line & live available stock display
-- [ ] Order submission (`Draft → Submitted`) by Sales/Admin
-- [ ] Transactional stock engine (`src/services/stockEngine.js` & `src/services/orders.js`):
+- [x] Retail store customers CRUD + search
+- [x] Multi-product order creation (`Draft`) with explicit `warehouseId` per line & live available stock display
+- [x] Order submission (`Draft → Submitted`) by Sales/Admin
+- [x] Transactional stock engine (`src/services/stockEngine.js` & `src/services/orders.js`):
   - Approve (`Submitted → Approved`, reserves stock)
   - Reject (`Submitted → Rejected`, no stock change)
   - Pack (`Approved → Packed`, no stock change)
   - Dispatch (`Packed → Dispatched`, deducts reserved stock)
   - Deliver (`Dispatched → Delivered`, no stock change)
   - Cancel (`Approved/Packed → Cancelled`, releases reserved stock)
-- [ ] Idempotency key handling (backend replay + frontend button locking & unique key per action)
-- [ ] Orders list (search, status filter, pagination) + Order detail page with **visual timeline**
-- [ ] Comprehensive **Vitest + `MongoMemoryReplSet`** tests (full lifecycle, reject, cancel, negative-stock abort, rollback on mid-order failure, **concurrent double-approval race**, duplicate idempotency replay & mismatch, RBAC, tenant isolation)
+- [x] Idempotency key handling (backend replay + frontend button locking & unique key per action)
+- [x] Orders list (search, status filter, pagination) + Order detail page with **visual timeline**
+- [x] Comprehensive **Vitest + `MongoMemoryReplSet`** tests (full lifecycle, reject, cancel, negative-stock abort, rollback on mid-order failure, **concurrent double-approval race**, duplicate idempotency replay & mismatch, RBAC, tenant isolation)
 - **Done when:** All P0 tests pass locally & in GitHub Actions; PR #3 (`feat/orders-stock-engine`) merges to `main`.
-- **Day 1 Exit Gate:** Do **not** move to visual polish until every Section D stock rule works and passes automated tests.
+- **Day 1 Exit Gate:** ✅ **All Section D stock rules implemented and passing automated replica-set tests.**
 
 ---
 
