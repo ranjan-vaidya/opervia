@@ -330,21 +330,21 @@ if (res.modifiedCount !== 1) {
 ### DAY 2 — Frontend, AI, Testing & Submission *(Goal: Polished, Live & Submitted)*
 
 #### Phase 5: Suite Dashboard & Navigation *(P1 · PR #4 · ~2.5 hrs)*
-- [ ] Tenant-scoped MongoDB aggregation endpoints for:
+- [x] Tenant-scoped MongoDB aggregation endpoints for:
   - Total order value (non-cancelled/rejected) & pending orders count/value
   - Low-stock alerts (`available <= reorderLevel`)
   - Top-selling products
   - Recent orders & stock movements feed
-- [ ] Clean, responsive suite home dashboard UI
-- [ ] Polished **app switcher** (Suite Home, Inventory, Orders, AI Assistant, Brand Page link) & mobile-friendly sidebar/header
-- **Done when:** Dashboard numbers update immediately after approving/dispatching an order.
+- [x] Clean, responsive suite home dashboard UI
+- [x] Polished **app switcher** (Suite Home, Inventory, Orders, AI Assistant, Brand Page link) & mobile-friendly sidebar/header
+- **Done when:** Dashboard numbers update immediately after approving/dispatching an order. ✅
 
 #### Phase 6: Premium D2C Brand Website *(P1 · PR #4 · ~3.5 hrs)*
-- [ ] Finalize invented D2C brand identity, copy, color palette, typography, and high-res imagery
-- [ ] Build public landing page route (`/brand`, plus clear entry from login/home or `/` routing cleanly)
-- [ ] Implement **≥1 strong scroll-driven animation** (Framer Motion `useScroll`/`useTransform` or GSAP ScrollTrigger) + refined micro-interactions
-- [ ] Optimize image sizing, mobile layout, and full `prefers-reduced-motion` support
-- **Done when:** Smooth on desktop & mobile, respects reduced motion; PR #4 (`feat/dashboard-brand`) passes CI and merges.
+- [x] Finalize invented D2C brand identity, copy, color palette, typography, and high-res imagery *(KOVA — Architectural Coffee & Ritual Goods)*
+- [x] Build public landing page route (`/brand`, plus clear entry from login/home or `/` routing cleanly)
+- [x] Implement **≥1 strong scroll-driven animation** (Framer Motion `useScroll`/`useTransform` or GSAP ScrollTrigger) + refined micro-interactions
+- [x] Optimize image sizing, mobile layout, and full `prefers-reduced-motion` support
+- **Done when:** Smooth on desktop & mobile, respects reduced motion; PR #4 (`feat/dashboard-brand`) passes CI and merges. ✅
 
 #### Phase 7: AI Assistant — OpenRouter *(P2, Required · PR #5 · ~3.5 hrs)*
 - [ ] Connect OpenRouter API (free model configurable via env var `OPENROUTER_MODEL`)
