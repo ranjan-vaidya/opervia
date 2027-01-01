@@ -1,0 +1,35 @@
+// Opervia global SCSS tokens & utility mixins
+// Custom layouts and D2C brand styles live in *.module.scss files.
+
+:root {
+  --op-bg: #f6f7f9;
+  --op-surface: #ffffff;
+  --op-surface-alt: #f8fafc;
+  --op-ink: #0f172a;
+  --op-ink-muted: #64748b;
+  --op-border: #e2e8f0;
+  --op-brand: #0f766e;
+  --op-brand-dark: #115e59;
+  --op-brand-soft: #ccfbf1;
+  --op-warn: #b45309;
+  --op-warn-soft: #fef3c7;
+  --op-danger: #b91c1c;
+  --op-danger-soft: #fee2e2;
+  --op-sidebar-w: 248px;
+  --op-header-h: 64px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
