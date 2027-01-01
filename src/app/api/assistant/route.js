@@ -95,7 +95,7 @@ export const POST = withApiHandler(async (req) => {
         stream: true,
         stream_options: { include_usage: true },
         temperature: 0.2,
-        max_tokens: 600,
+        max_tokens: 1500,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: message },

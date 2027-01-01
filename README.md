@@ -33,7 +33,7 @@ Fill `.env.local`:
 - `AUTH_TRUST_HOST=true`
 - `NEXTAUTH_URL=http://localhost:3000`
 - `OPENROUTER_API_KEY` — free key from https://openrouter.ai/keys
-- `OPENROUTER_MODEL` — e.g. `meta-llama/llama-3.3-70b-instruct:free`
+- `OPENROUTER_MODEL` — e.g. `nvidia/nemotron-3.5-lightning:free` (fallback: `liquid/lfm-3-1.7b:free`)
 
 Initialize indexes and seed data (idempotent — safe to run repeatedly):
 ```bash
