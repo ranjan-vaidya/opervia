@@ -108,6 +108,76 @@ export const stockMovementQuerySchema = paginationSchema.extend({
   action: z.string().trim().max(40).optional().default(""),
 });
 
+export const createCustomerSchema = z.object({
+  name: z.string().trim().min(2, "Store name is required").max(120),
+  contactName: z.string().trim().min(2, "Contact name is required").max(100),
+  email: emailSchema,
+  phone: z.string().trim().min(6, "Phone number is required").max(30),
+  city: z.string().trim().min(2, "City is required").max(80),
+  address: z.string().trim().min(4, "Address is required").max(240),
+});
+
+export const orderItemInputSchema = z.object({
+  productId: objectIdSchema,
+  warehouseId: objectIdSchema,
+  quantity: z.coerce
+    .number()
+    .int("Quantity must be a whole number")
+    .positive("Quantity must be at least 1")
+    .max(100_000, "Quantity is too large"),
+});
+
+export const createOrderSchema = z
+  .object({
+    customerId: objectIdSchema,
+    items: z
+      .array(orderItemInputSchema)
+      .min(1, "Add at least one product line")
+      .max(50, "Maximum 50 line items per order"),
+    notes: z.string().trim().max(400).optional().default(""),
+    submitImmediately: z.boolean().optional().default(false),
+  })
+  .superRefine((data, ctx) => {
+    const seen = new Set();
+    data.items.forEach((item, index) => {
+      const key = `${item.productId}:${item.warehouseId}`;
+      if (seen.has(key)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["items", index],
+          message:
+            "Duplicate product and warehouse line item. Combine quantities on one line.",
+        });
+      }
+      seen.add(key);
+    });
+  });
+
+export const orderQuerySchema = paginationSchema.extend({
+  status: z.string().trim().max(30).optional().default(""),
+  customerId: z.string().trim().optional().default(""),
+});
+
+export const orderTransitionSchema = z.object({
+  action: z.enum([
+    "submit",
+    "approve",
+    "reject",
+    "pack",
+    "dispatch",
+    "deliver",
+    "cancel",
+  ]),
+  note: z.string().trim().max(300).optional().default(""),
+});
+
+export const idempotencyKeySchema = z
+  .string()
+  .trim()
+  .min(8, "Idempotency-Key must be at least 8 characters")
+  .max(128, "Idempotency-Key must be at most 128 characters")
+  .regex(/^[A-Za-z0-9._:-]+$/, "Invalid Idempotency-Key characters");
+
 /**
  * Escapes special regex characters for safe case-insensitive substring matching.
  * @param {string} value
