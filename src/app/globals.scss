@@ -23,6 +23,23 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+.opervia-app {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 // Dark theme tokens (scoped so the curated KOVA /brand showcase keeps its editorial palette)
 html[data-theme="dark"] .opervia-app {
   --background: #0b1120;

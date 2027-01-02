@@ -278,7 +278,7 @@ export default async function SuiteHomePage() {
       {/* Top Products & Low Stock Alerts */}
       <div className={styles.twoCol}>
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 space-y-0">
             <div>
               <CardTitle>Top Selling Products</CardTitle>
               <CardDescription>Ranked by non-cancelled order revenue</CardDescription>
@@ -324,7 +324,7 @@ export default async function SuiteHomePage() {
         </Card>
 
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 space-y-0">
             <div>
               <CardTitle>Low-Stock Alerts</CardTitle>
               <CardDescription>Most urgent replenishment shortages</CardDescription>
@@ -388,7 +388,7 @@ export default async function SuiteHomePage() {
       {/* Recent Orders & Stock Activity */}
       <div className={styles.twoCol}>
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 space-y-0">
             <CardTitle className="flex items-center gap-2">
               <FiShoppingCart size={16} className="text-[#0f766e]" />
               Recent Orders
@@ -433,7 +433,7 @@ export default async function SuiteHomePage() {
         </Card>
 
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 space-y-0">
             <CardTitle>Recent Stock Movements</CardTitle>
             <Link href="/inventory/movements">
               <Button variant="ghost" size="sm">

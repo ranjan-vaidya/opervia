@@ -1,11 +1,14 @@
 .shell {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   display: grid;
-  grid-template-columns: var(--op-sidebar-w) 1fr;
+  grid-template-columns: var(--op-sidebar-w) minmax(0, 1fr);
   background: var(--op-bg);
 
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -209,7 +212,8 @@
   z-index: 20;
 
   @media (max-width: 640px) {
-    padding: 0 16px;
+    padding: 0 12px;
+    gap: 8px;
   }
 }
 
@@ -249,7 +253,7 @@
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: 280px;
+  width: min(280px, calc(100vw - 24px));
   background: var(--op-surface);
   border: 1px solid var(--op-border);
   border-radius: 12px;
@@ -307,16 +311,22 @@
 .topbarRight {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
+
+  @media (max-width: 420px) {
+    gap: 6px;
+  }
 }
 
 .content {
   padding: 24px;
   max-width: 1360px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
 
   @media (max-width: 640px) {
-    padding: 16px;
+    padding: 14px 12px;
   }
 }
