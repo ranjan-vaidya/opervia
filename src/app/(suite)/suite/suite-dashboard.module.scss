@@ -12,6 +12,16 @@
   }
 }
 
+.kpiCard {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    border-color: #cbd5e1;
+  }
+}
+
 .kpiIcon {
   width: 36px;
   height: 36px;
@@ -42,6 +52,15 @@
   background: linear-gradient(90deg, #0f766e, #14b8a6);
   transition: width 0.3s ease;
 }
+
+.barDraft { background: linear-gradient(90deg, #64748b, #94a3b8); }
+.barSubmitted { background: linear-gradient(90deg, #d97706, #f59e0b); }
+.barApproved { background: linear-gradient(90deg, #0f766e, #14b8a6); }
+.barPacked { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+.barDispatched { background: linear-gradient(90deg, #4338ca, #6366f1); }
+.barDelivered { background: linear-gradient(90deg, #059669, #34d399); }
+.barRejected { background: linear-gradient(90deg, #dc2626, #f87171); }
+.barCancelled { background: linear-gradient(90deg, #b91c1c, #ef4444); }
 
 .barFillReserved {
   height: 100%;

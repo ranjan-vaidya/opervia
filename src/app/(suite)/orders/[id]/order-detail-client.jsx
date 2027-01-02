@@ -25,6 +25,7 @@ import {
   ORDER_TRANSITIONS,
   TIMELINE_STEPS,
 } from "@/lib/order-constants";
+import styles from "./order-detail.module.scss";
 
 function makeIdempotencyKey(orderId, action) {
   const rand =
@@ -149,24 +150,61 @@ export default function OrderDetailClient({ initialData, role }) {
               </span>
             </div>
           ) : (
-            <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            <ol className={styles.timelineWrap}>
+              <div className={styles.trackLine} aria-hidden="true">
+                <div
+                  className={styles.trackProgress}
+                  style={{
+                    width: `${
+                      activeStepIdx > 0
+                        ? (activeStepIdx / (TIMELINE_STEPS.length - 1)) * 100
+                        : 0
+                    }%`,
+                  }}
+                />
+              </div>
               {TIMELINE_STEPS.map((step, idx) => {
-                const completed = activeStepIdx >= idx;
-                const current = activeStepIdx === idx;
+                const isPast = activeStepIdx > idx;
+                const isCurrent = activeStepIdx === idx;
+                const matched = (order.statusHistory || []).find(
+                  (h) => h.status === step
+                );
                 return (
-                  <li
-                    key={step}
-                    className={`rounded-lg border p-3 text-center transition-colors ${
-                      current
-                        ? "border-[#0f766e] bg-[#f0fdfa] text-[#115e59]"
-                        : completed
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                        : "border-slate-200 bg-slate-50 text-slate-400"
-                    }`}
-                  >
-                    <div className="flex items-center justify-center gap-1 text-xs font-semibold">
-                      {completed && <FiCheckCircle size={13} />}
-                      <span>{step}</span>
+                  <li key={step} className={styles.stepItem}>
+                    <div
+                      className={`${styles.stepCircle} ${
+                        isPast
+                          ? styles.stepCompleted
+                          : isCurrent
+                          ? styles.stepCurrent
+                          : ""
+                      }`}
+                    >
+                      {isPast ? (
+                        <FiCheckCircle size={15} />
+                      ) : isCurrent ? (
+                        <FiCheckCircle size={15} />
+                      ) : (
+                        idx + 1
+                      )}
+                    </div>
+                    <div>
+                      <div
+                        className={`${styles.stepLabel} ${
+                          isCurrent
+                            ? styles.stepLabelCurrent
+                            : isPast
+                            ? styles.stepLabelDone
+                            : ""
+                        }`}
+                      >
+                        {step}
+                      </div>
+                      {matched?.at && (
+                        <div className={styles.stepSub}>
+                          {formatDateTime(matched.at).split(",")[0]}
+                        </div>
+                      )}
                     </div>
                   </li>
                 );

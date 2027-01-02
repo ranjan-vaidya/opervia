@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiCpu, FiSend, FiShield, FiActivity } from "react-icons/fi";
+import { FiActivity, FiCheck, FiCopy, FiCpu, FiSend, FiShield } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatDateTime } from "@/lib/format";
+import styles from "./assistant.module.scss";
 
 const STARTER_PROMPTS = {
   Admin: [
@@ -72,8 +73,21 @@ export default function AssistantClient({ role, companyName }) {
   const [streaming, setStreaming] = useState(false);
   const [usageSummary, setUsageSummary] = useState(null);
   const [showUsage, setShowUsage] = useState(false);
+  const [copiedId, setCopiedId] = useState("");
   const endRef = useRef(null);
   const msgCounterRef = useRef(0);
+
+  async function copyReply(id, text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => {
+        setCopiedId((curr) => (curr === id ? "" : curr));
+      }, 1600);
+    } catch {
+      // Clipboard unavailable in restricted browser contexts
+    }
+  }
 
   const loadUsage = useCallback(async () => {
     if (!isAdmin) return;
@@ -363,13 +377,24 @@ export default function AssistantClient({ role, companyName }) {
                   )}
 
                   <div className="whitespace-pre-wrap leading-relaxed">
-                    {msg.content
-                      ? msg.role === "assistant"
-                        ? renderFormattedText(msg.content)
-                        : msg.content
-                      : !msg.error && streaming
-                      ? "Thinking & querying database..."
-                      : ""}
+                    {msg.content ? (
+                      msg.role === "assistant" ? (
+                        renderFormattedText(msg.content)
+                      ) : (
+                        msg.content
+                      )
+                    ) : !msg.error && streaming ? (
+                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                        <span className={styles.typingDots} aria-label="Streaming response">
+                          <span />
+                          <span />
+                          <span />
+                        </span>
+                        <span>Querying database & drafting reply…</span>
+                      </div>
+                    ) : (
+                      ""
+                    )}
                   </div>
 
                   {msg.role === "assistant" && (msg.toolsUsed?.length > 0 || msg.latencyMs !== null) && (
@@ -389,6 +414,26 @@ export default function AssistantClient({ role, companyName }) {
                             ? `${msg.usage?.totalTokens ?? 0} tokens`
                             : "usage omitted by model"}
                         </span>
+                      )}
+                      {msg.content && (
+                        <button
+                          type="button"
+                          onClick={() => copyReply(msg.id, msg.content)}
+                          className={styles.copyBtn}
+                          aria-label="Copy assistant reply"
+                        >
+                          {copiedId === msg.id ? (
+                            <>
+                              <FiCheck size={12} className="text-emerald-600" />
+                              Copied
+                            </>
+                          ) : (
+                            <>
+                              <FiCopy size={12} />
+                              Copy
+                            </>
+                          )}
+                        </button>
                       )}
                     </div>
                   )}
