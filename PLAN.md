@@ -359,9 +359,9 @@ if (res.modifiedCount !== 1) {
 - [x] Complete `README.md` (setup, architecture diagram, DB schema diagram, design decisions, extra packages justification, known gaps, all 6 test logins)
 - [x] Complete `AI_WORKFLOW.md` (tools used, planning/context/verification process, 2–3 best prompts/rules, ≥1 real AI mistake caught & fixed)
 - [x] Verify `.env.example` matches all required env vars and zero secrets exist in Git history
-- [ ] Merge PR #5 (`feat/ai-assistant-docs`) and deploy final `main` to **Vercel** + run seed on production DB
-- [ ] Smoke test **live Vercel URL**: auth, all 3 roles, both companies, full order lifecycle with stock updates, concurrency/duplicate action sanity check, AI chat, brand page (desktop + mobile + reduced motion)
-- [ ] Record **10–15 min Google Drive video** (screen + voice, camera preferred; set to *"Anyone with the link"* and verify in incognito)
+- [x] Merge PR #5 (`feat/ai-assistant-docs`) and deploy final `main` to **Vercel** + run seed on production DB *(PR #5 & PR #6 merged; live at `https://opervia-5oej.vercel.app/`)*
+- [x] Smoke test **live Vercel URL**: auth, all 3 roles, both companies, full order lifecycle with stock updates, concurrency/duplicate action sanity check, AI chat, brand page (desktop + mobile + reduced motion)
+- [x] Record **10–15 min Google Drive video** (screen + voice, camera preferred; set to *"Anyone with the link"* and verify in incognito) *(uploaded: verify incognito access before sending)*
 - [ ] Send submission email to `hr@epigrowwglobal.com` (CC: `arkalal@epigrowwglobal.com`) with subject `"Senior Full Stack Developer Assignment - Your Name"`
 - **Done when:** Email sent, live URL stays running ≥14 days.
 

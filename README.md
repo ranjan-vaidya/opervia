@@ -1,6 +1,12 @@
 # Opervia — Multi-Tenant B2B Retail Operations Suite & KOVA D2C Brand Page
 
-Opervia is a multi-tenant B2B retail operations suite (inspired by the Zoho ecosystem) built with Next.js App Router, native MongoDB transactions, NextAuth v5, SCSS + `shadcn/ui`, Framer Motion, and OpenRouter. It connects **Inventory** and **Orders** with atomic, race-safe stock management, strict server-side RBAC, company isolation, an AI operations assistant, and one public D2C brand showcase (**KOVA Studio** at `/brand`).
+Opervia is a multi-tenant B2B retail operations suite (inspired by the Zoho ecosystem) built with Next.js App Router, native MongoDB transactions, NextAuth v5, SCSS + `shadcn/ui`, Framer Motion, and OpenRouter. It connects **Inventory** and **Orders** with atomic, race-safe stock management, strict server-side RBAC, company isolation, an AI operations assistant, persistent light/dark mode, and one public D2C brand showcase (**KOVA Studio** at `/brand`).
+
+## Live Links
+- **Live App (Vercel):** https://opervia-5oej.vercel.app/
+- **Public D2C Brand Page (KOVA):** https://opervia-5oej.vercel.app/brand
+- **GitHub Repository:** https://github.com/ranjan-vaidya/opervia
+- **Video Demo (Google Drive):** https://drive.google.com/file/d/1cdFPP9snDkPXeoHjA9YCprJdC5YgzcaT/view?usp=sharing
 
 ---
 
@@ -139,8 +145,9 @@ erDiagram
    - **Idempotency replay:** `idempotency_keys` stores `{ companyId, key, requestHash, responseStatus, responseBody }` inside the same transaction. Retries return the cached result (`X-Idempotency-Replayed: true`); key reuse with a different payload returns `409`; concurrent `E11000` races recover by reading the committed record outside the aborted transaction.
    - **Bounded retries:** `runInTransaction` retries at most 3 times strictly on `TransientTransactionError` / `WriteConflict`.
 5. **Safe AI Assistant (OpenRouter)** — Fixed, tenant- and role-scoped server query functions execute against MongoDB first; OpenRouter only narrates the JSON snapshot via streaming. `Warehouse` users are blocked server-side from financial order-value/revenue queries. Missing API keys, `429` rate limits, timeouts, and omitted free-model `usage` metadata are handled and logged cleanly in `ai_usage_logs`.
-6. **Public D2C Brand Page (`/brand` — KOVA Studio)** — Uses bespoke SVG architectural vessel art (zero external image failures/CLS), `Cormorant Garamond` + `Inter`, Framer Motion scroll-driven narrative (`useScroll` / `useTransform`), finish switcher, FAQ accordion, newsletter state, and `<MotionConfig reducedMotion="user">`.
-7. **Seed Consistency Invariant** — `scripts/seed.js` computes exact active `Approved`/`Packed` reserved quantities and seeds `stock_balances.reserved >= requiredReserved`, so seeded orders can be cancelled or dispatched immediately.
+6. **Public D2C Brand Page (`/brand` — KOVA Studio)** — Features 5 cohesive low-key studio photographs (`public/brand/`), obsidian & warm titanium palette, `Cormorant Garamond` + `Inter`, spring-damped 3-act Scroll Camera (Form → Exploded Anatomy → Sunset Pour), Manifesto, Precision Anatomy, Bento Editions (`layoutId` tab pill glide + liquid heart), Atelier Pillars, button-to-progress dispatch signup, mobile layout, and `<MotionConfig reducedMotion="user">`.
+7. **Suite UX Polish (PR #6)** — Custom geometric Opervia logo & matching SVG favicon (`src/app/icon.svg`), persistent zero-flash Light/Dark theme switcher (`ThemeProvider`, scoped so `/brand` keeps its curated palette), Zoho-style contextual sidebar + upgraded `Apps` switcher (active state, outside-click & `Escape` close), connected 6-step order timeline, semantic dashboard pipeline bars, and concise instant AI greeting routing.
+8. **Seed Consistency Invariant** — `scripts/seed.js` computes exact active `Approved`/`Packed` reserved quantities and seeds `stock_balances.reserved >= requiredReserved`, so seeded orders can be cancelled or dispatched immediately.
 
 ---
 
@@ -169,6 +176,7 @@ erDiagram
 - **Multi-warehouse auto-splitting** and **editing existing Draft orders** are not yet implemented (orders can be created, submitted, approved, rejected, packed, dispatched, delivered, and cancelled).
 - **Single-SKU write contention** under extreme burst traffic (hundreds of simultaneous approvals on the exact same SKU) would trigger retry limits on `WriteConflict`; sharded inventory buckets or queued approval workers would solve it at hyper-scale.
 - **Optional P3 extras** (React Native warehouse app, Shopify/WooCommerce sync) were intentionally skipped to prioritize core correctness and polish.
+- **Note on AI-generated imagery:** The 5 studio product images in `public/brand/` were generated specifically for the fictional KOVA showcase using Nano Banana.
 
 ---
 

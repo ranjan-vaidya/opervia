@@ -52,3 +52,12 @@ I used AI coding tools to move quickly within a compressed **2-day sprint** whil
 5. **Global Git author mismatch on initial pushes:**
    - *What happened:* The machine's global Git config used another email address, so initial commits attributed to the wrong GitHub account.
    - *How I caught & fixed it:* Configured repo-local `user.name` / `user.email`, rewrote all commits across all branches via `git commit-tree` + `git update-ref`, verified a single unique author across all branches, and force-pushed with `--force-with-lease`.
+6. **Deprecated free OpenRouter model & slow reasoning trace latency:**
+   - *What happened:* `meta-llama/llama-3.3-70b-instruct:free` returned `404` live, and switching to `nvidia/nemotron-3.5-lightning:free` initially took ~20.4s because it emitted hidden reasoning tokens before visible text.
+   - *How I caught & fixed it:* Benchmarked active `:free` streaming models directly; set `reasoning: { enabled: false }` for Nemotron models (cutting response time from **20.4s → ~1.8–4.6s** while keeping real `usage` token counts) and added a concise local greeting router so `"hi"` no longer dumped raw DB tables.
+7. **New Order picker `limit: 100` cap & narrow mobile grid overflow:**
+   - *What happened:* `/orders/new` stopped at `APX-0100` (hiding `#101–#120` and newly created SKUs), `/suite` overflowed at `270px` due to CSS Grid `min-width: auto` on cards, and the KOVA mobile footer input collapsed under `flex-direction: column`.
+   - *How I caught & fixed it:* Raised the Server Component product query limit to `500` with `force-dynamic`, added `min-w-0 max-w-full` on `Card` and `minmax(0, 1fr)` on suite grids, and locked KOVA’s mobile input/button to `48px` height (`flex: none; width: 100%`).
+8. **Production latency tuning (Vercel ↔ Atlas region mismatch):**
+   - *What happened:* Live Vercel pages felt slower than local because Vercel defaulted functions to `iad1` (US East) while MongoDB Atlas M0 ran in Asia Pacific.
+   - *How I caught & fixed it:* Switched Vercel’s Function Region to **`bom1` (Mumbai)** and redeployed to cut cross-ocean roundtrips.
