@@ -41,6 +41,60 @@ export const POST = withApiHandler(async (req) => {
     throw new ForbiddenError(routed.deniedReason);
   }
 
+  // Handle simple greetings immediately without wasting tokens or dumping DB tables
+  if (routed.greeting) {
+    const firstName = (ctx.name || "there").split(" ")[0];
+    const examples =
+      ctx.role === "Warehouse"
+        ? "• Which products will run out first?\n• Which orders are ready to pack or dispatch?\n• Show recent stock movements"
+        : "• Which products will run out first?\n• Show pending orders above 50,000\n• What are our top selling products?";
+    const reply = `Hi ${firstName}! I’m your Opervia assistant for **${ctx.companyName}** (${ctx.role} scope).\n\nTry asking:\n${examples}`;
+
+    await logAiUsage({
+      ctx,
+      model: "local-greeting-router",
+      promptSummary: message,
+      toolsUsed: [],
+      promptTokens: 0,
+      completionTokens: 0,
+      totalTokens: 0,
+      usageAvailable: true,
+      status: "ok",
+      latencyMs: Date.now() - startedAt,
+    });
+
+    const greetingStream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(
+          encodeEvent({
+            type: "meta",
+            toolsUsed: [],
+            model: "local-greeting-router",
+            groundedData: [],
+          })
+        );
+        controller.enqueue(encodeEvent({ type: "delta", text: reply }));
+        controller.enqueue(
+          encodeEvent({
+            type: "done",
+            usageAvailable: true,
+            usage: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
+            latencyMs: Date.now() - startedAt,
+          })
+        );
+        controller.close();
+      },
+    });
+
+    return new Response(greetingStream, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/x-ndjson; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+      },
+    });
+  }
+
   // 2. Gracefully handle missing/unconfigured OpenRouter API key
   if (isPlaceholderKey(config.apiKey)) {
     await logAiUsage({
@@ -74,7 +128,7 @@ export const POST = withApiHandler(async (req) => {
     "1. Answer ONLY using the LIVE_DATABASE_SNAPSHOT JSON provided below. Never invent SKUs, order numbers, quantities, or currency figures.",
     "2. If a number or record is not in the snapshot, say so clearly.",
     "3. Format currency in INR (₹) when amounts are present. Keep answers concise, crisp, and actionable using bullet points.",
-    "4. Never echo raw JSON back to the user. Reply naturally in plain text.",
+    "4. Only answer what the user specifically asked; never dump unrequested tables or echo raw JSON.",
     `5. Never reference or speculate about other companies.`,
     "",
     `LIVE_DATABASE_SNAPSHOT (${routed.toolsUsed.join(", ")}):`,

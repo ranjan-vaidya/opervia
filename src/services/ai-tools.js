@@ -315,8 +315,23 @@ async function getOrderOverview(db, ctx) {
  */
 export async function routeAssistantQuestion(ctx, question) {
   const db = await getDb();
-  const q = question.toLowerCase();
+  const q = question.toLowerCase().trim();
   const role = ctx.role;
+
+  // Handle simple greetings / help prompts naturally without dumping raw DB tables
+  const isGreeting =
+    /^(hi|hello|hey|hii|heya|yo|good morning|good afternoon|good evening|thanks|thank you|ok|okay|help|what can you do|who are you)[\s!.?]*$/i.test(
+      q
+    );
+  if (isGreeting) {
+    return {
+      denied: false,
+      deniedReason: "",
+      greeting: true,
+      toolsUsed: [],
+      results: [],
+    };
+  }
 
   const asksFinancial =
     /\b(revenue|sales|value|above|over|worth|total order|profit|earning|top product|best seller|top selling)\b/.test(
