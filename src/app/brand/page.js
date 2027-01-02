@@ -3,15 +3,15 @@ import KovaLanding from "./kova-landing";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   variable: "--font-cormorant",
   display: "swap",
 });
 
 export const metadata = {
-  title: "KOVA — Architectural Coffee & Ritual Goods",
+  title: "KOVA — Precision Architectural Coffeeware",
   description:
-    "Small-batch stoneware pour-over vessels crafted for calm mornings and thermal precision.",
+    "Low-key architectural stoneware and brushed titanium vessels engineered for thermal stillness.",
 };
 
 export default function BrandPage() {
