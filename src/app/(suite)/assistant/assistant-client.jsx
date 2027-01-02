@@ -210,7 +210,7 @@ export default function AssistantClient({ role, companyName }) {
   }
 
   return (
-    <div className="space-y-5 max-w-4xl">
+    <div className="space-y-5 max-w-4xl mx-auto w-full">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
@@ -326,7 +326,7 @@ export default function AssistantClient({ role, companyName }) {
 
       {/* Chat Container */}
       <Card className="flex flex-col min-h-[480px]">
-        <CardContent className="flex-1 p-5 space-y-4 overflow-y-auto max-h-[560px]">
+        <CardContent className="flex-1 p-5 space-y-4">
           {messages.length === 0 ? (
             <div className="py-10 text-center space-y-5">
               <div className="mx-auto w-12 h-12 rounded-2xl bg-[#f0fdfa] text-[#0f766e] grid place-items-center">
@@ -451,7 +451,7 @@ export default function AssistantClient({ role, companyName }) {
             e.preventDefault();
             sendQuestion();
           }}
-          className="border-t border-slate-200 p-4 flex gap-2 bg-slate-50/70 rounded-b-lg"
+          className="sticky bottom-0 z-10 border-t border-slate-200 p-4 flex gap-2 bg-slate-50/70 backdrop-blur-sm rounded-b-lg"
         >
           <Input
             placeholder="Ask e.g. Which products will run out first?"

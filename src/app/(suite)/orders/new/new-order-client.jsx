@@ -93,7 +93,7 @@ export default function NewOrderClient({ customers, products, warehouses }) {
   }
 
   return (
-    <div className="space-y-5 max-w-4xl">
+    <div className="space-y-5 max-w-4xl mx-auto w-full">
       <div>
         <Link
           href="/orders"
