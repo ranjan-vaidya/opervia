@@ -1,4 +1,4 @@
-// Opervia global SCSS tokens & utility mixins
+// Opervia global SCSS tokens, theme variables & reduced-motion safeguards.
 // Custom layouts and D2C brand styles live in *.module.scss files.
 
 :root {
@@ -21,6 +21,149 @@
 
 * {
   box-sizing: border-box;
+}
+
+// Dark theme tokens (scoped so the curated KOVA /brand showcase keeps its editorial palette)
+html[data-theme="dark"] .opervia-app {
+  --background: #0b1120;
+  --foreground: #f1f5f9;
+  --card: #111827;
+  --card-foreground: #f1f5f9;
+  --popover: #111827;
+  --popover-foreground: #f1f5f9;
+  --primary: #e2e8f0;
+  --primary-foreground: #0f172a;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #134e4a;
+  --accent-foreground: #99f6e4;
+  --border: #1e293b;
+  --input: #334155;
+  --ring: #14b8a6;
+
+  --op-bg: #0b1120;
+  --op-surface: #111827;
+  --op-surface-alt: #172033;
+  --op-ink: #f1f5f9;
+  --op-ink-muted: #94a3b8;
+  --op-border: #1e293b;
+  --op-brand: #14b8a6;
+  --op-brand-dark: #0d9488;
+  --op-brand-soft: rgba(20, 184, 166, 0.16);
+
+  background-color: var(--op-bg);
+  color: var(--op-ink);
+
+  // Remap light utility surfaces/text inside Opervia suite, home & login pages
+  .bg-white {
+    background-color: #111827 !important;
+  }
+
+  .bg-slate-50,
+  .bg-slate-50\/50,
+  .bg-slate-50\/70,
+  .bg-\[\#f6f7f9\] {
+    background-color: #0f172a !important;
+  }
+
+  .bg-\[\#f0fdfa\] {
+    background-color: rgba(20, 184, 166, 0.14) !important;
+  }
+
+  .bg-\[\#ccfbf1\] {
+    background-color: rgba(20, 184, 166, 0.2) !important;
+    color: #5eead4 !important;
+  }
+
+  .bg-emerald-50,
+  .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.16) !important;
+  }
+
+  .bg-amber-50,
+  .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.16) !important;
+  }
+
+  .bg-red-50,
+  .bg-red-100 {
+    background-color: rgba(239, 68, 68, 0.16) !important;
+  }
+
+  .text-slate-900,
+  .text-slate-800 {
+    color: #f1f5f9 !important;
+  }
+
+  .text-slate-700 {
+    color: #e2e8f0 !important;
+  }
+
+  .text-slate-600,
+  .text-slate-500 {
+    color: #94a3b8 !important;
+  }
+
+  .text-\[\#115e59\],
+  .text-\[\#0f766e\] {
+    color: #5eead4 !important;
+  }
+
+  .text-emerald-800,
+  .text-emerald-700 {
+    color: #6ee7b7 !important;
+  }
+
+  .text-amber-900,
+  .text-amber-800,
+  .text-amber-700 {
+    color: #fcd34d !important;
+  }
+
+  .text-red-800,
+  .text-red-700 {
+    color: #fca5a5 !important;
+  }
+
+  .border-slate-200,
+  .border-slate-100,
+  .border-slate-300,
+  .border-border {
+    border-color: #1e293b !important;
+  }
+
+  .border-amber-200 {
+    border-color: rgba(245, 158, 11, 0.35) !important;
+  }
+
+  .border-red-200 {
+    border-color: rgba(239, 68, 68, 0.35) !important;
+  }
+
+  .divide-slate-100 > :not(:first-child) {
+    border-color: #1e293b !important;
+  }
+
+  .hover\:bg-slate-50:hover,
+  .hover\:bg-slate-50\/70:hover,
+  .hover\:bg-slate-100:hover,
+  .hover\:bg-secondary:hover {
+    background-color: #172033 !important;
+  }
+
+  input,
+  select,
+  textarea {
+    background-color: #0f172a;
+    color: #f1f5f9;
+    border-color: #334155;
+
+    &::placeholder {
+      color: #64748b;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

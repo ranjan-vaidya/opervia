@@ -21,7 +21,7 @@
   left: 8.33%;
   right: 8.33%;
   height: 3px;
-  background: #e2e8f0;
+  background: var(--op-border);
   border-radius: 999px;
   z-index: 0;
 
@@ -55,9 +55,9 @@
   place-items: center;
   font-size: 0.78rem;
   font-weight: 700;
-  border: 2px solid #cbd5e1;
-  background: #ffffff;
-  color: #94a3b8;
+  border: 2px solid var(--op-border);
+  background: var(--op-surface);
+  color: var(--op-ink-muted);
   transition: all 0.2s ease;
 }
 
@@ -68,27 +68,27 @@
 }
 
 .stepCurrent {
-  border-color: #0f766e;
-  background: #f0fdfa;
-  color: #0f766e;
-  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.14);
+  border-color: var(--op-brand);
+  background: var(--op-brand-soft);
+  color: var(--op-brand);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
 }
 
 .stepLabel {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--op-ink-muted);
 }
 
 .stepLabelDone {
-  color: #065f46;
+  color: #10b981;
 }
 
 .stepLabelCurrent {
-  color: #0f172a;
+  color: var(--op-ink);
 }
 
 .stepSub {
   font-size: 0.68rem;
-  color: #64748b;
+  color: var(--op-ink-muted);
 }

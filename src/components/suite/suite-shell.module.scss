@@ -196,7 +196,7 @@
 
 .topbar {
   height: var(--op-header-h);
-  background: rgba(255, 255, 255, 0.92);
+  background: color-mix(in srgb, var(--op-surface) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--op-border);
   padding: 0 24px;
@@ -294,13 +294,13 @@
 }
 
 .switcherItemActive {
-  background: #f0fdfa;
-  border-color: #99f6e4;
-  color: #115e59;
+  background: var(--op-brand-soft);
+  border-color: #14b8a6;
+  color: var(--op-brand);
 
   &:hover {
-    background: #ccfbf1;
-    border-color: #5eead4;
+    background: var(--op-brand-soft);
+    border-color: #14b8a6;
   }
 }
 

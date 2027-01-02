@@ -39,7 +39,7 @@
   align-items: center;
   gap: 4px;
   font-size: 11px;
-  color: #64748b;
+  color: var(--op-ink-muted);
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -49,8 +49,8 @@
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
   &:hover {
-    background: #f1f5f9;
-    color: #0f172a;
-    border-color: #e2e8f0;
+    background: var(--op-surface-alt);
+    color: var(--op-ink);
+    border-color: var(--op-border);
   }
 }

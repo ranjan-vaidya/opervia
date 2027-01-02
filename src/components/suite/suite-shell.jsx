@@ -26,6 +26,7 @@ import {
 } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import styles from "./suite-shell.module.scss";
 
 const APPS = [
@@ -137,7 +138,7 @@ function SuiteShellInner({ user, children }) {
   }, [switcherOpen]);
 
   return (
-    <div className={styles.shell}>
+    <div className={`opervia-app ${styles.shell}`}>
       {sidebarOpen && (
         <div
           className={styles.backdrop}
@@ -253,6 +254,8 @@ function SuiteShellInner({ user, children }) {
             <Badge variant={ROLE_BADGE_VARIANT[user.role] || "secondary"}>
               {user.role}
             </Badge>
+
+            <ThemeToggle />
 
             <div className={styles.appSwitcherWrap} ref={switcherRef}>
               <Button

@@ -2,7 +2,7 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  background: #f6f7f9;
+  background: var(--op-bg);
 
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
