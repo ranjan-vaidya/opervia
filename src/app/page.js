@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FiArrowRight, FiBox, FiShield, FiZap } from "react-icons/fi";
 import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
+import { OperviaLogo } from "@/components/ui/opervia-logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default async function HomePage() {
@@ -12,11 +13,8 @@ export default async function HomePage() {
     <main className="opervia-app min-h-screen bg-[#f6f7f9] flex flex-col">
       <header className="border-b border-slate-200 bg-white">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5 font-bold text-slate-900 tracking-tight text-lg">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#0f766e] to-[#14b8a6] text-white grid place-items-center text-sm">
-              O
-            </span>
-            Opervia
+          <div className="text-slate-900 text-lg">
+            <OperviaLogo size={32} />
           </div>
           <div className="flex items-center gap-3">
             <Link href="/brand" className="text-sm font-medium text-slate-600 hover:text-slate-900">

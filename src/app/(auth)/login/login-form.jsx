@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FiLogIn } from "react-icons/fi";
+import { FiEye, FiEyeOff, FiLogIn } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +17,7 @@ export default function LoginForm() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -61,35 +62,50 @@ export default function LoginForm() {
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="admin@apexretail.demo"
+          placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          className="h-10"
           required
         />
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="password">Password</Label>
-        <Input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          placeholder="Enter your password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+        <div className={styles.passWrap}>
+          <Input
+            id="password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="h-10 pr-10"
+            required
+          />
+          <button
+            type="button"
+            className={styles.eyeBtn}
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
+          </button>
+        </div>
       </div>
 
       <Button
         type="submit"
         variant="brand"
-        className="w-full"
+        className={styles.submitBtn}
         disabled={submitting}
       >
-        <FiLogIn size={16} />
-        {submitting ? "Signing in..." : "Sign in"}
+        {submitting && <span className={styles.submitSweep} aria-hidden="true" />}
+        <span className="relative z-10 inline-flex items-center gap-2">
+          <FiLogIn size={16} />
+          {submitting ? "Verifying credentials…" : "Sign in"}
+        </span>
       </Button>
     </form>
   );

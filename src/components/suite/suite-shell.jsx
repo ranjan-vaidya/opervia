@@ -26,6 +26,7 @@ import {
 } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { OperviaLogo } from "@/components/ui/opervia-logo";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import styles from "./suite-shell.module.scss";
 
@@ -150,8 +151,7 @@ function SuiteShellInner({ user, children }) {
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}>
         <div className={styles.brandRow}>
           <Link href="/suite" className={styles.brandMark} onClick={() => setSidebarOpen(false)}>
-            <span className={styles.brandDot}>O</span>
-            <span>Opervia</span>
+            <OperviaLogo size={28} />
           </Link>
           <button
             type="button"
