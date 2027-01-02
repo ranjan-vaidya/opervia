@@ -79,7 +79,7 @@
 }
 
 .companyPill {
-  margin: 14px 14px 8px;
+  margin: 14px 14px 6px;
   padding: 10px 12px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06);
@@ -87,7 +87,7 @@
 }
 
 .companyLabel {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #94a3b8;
@@ -103,20 +103,34 @@
   text-overflow: ellipsis;
 }
 
+.appChip {
+  margin: 6px 14px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5eead4;
+}
+
 .nav {
   flex: 1;
-  padding: 8px 10px;
+  padding: 6px 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
+  overflow-y: auto;
 }
 
 .navSection {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #64748b;
-  padding: 10px 10px 4px;
+  padding: 12px 10px 4px;
 }
 
 .navLink {
@@ -127,7 +141,7 @@
   border-radius: 8px;
   color: #cbd5e1;
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
   transition: background 0.15s ease, color 0.15s ease;
 
@@ -169,6 +183,9 @@
 .userMeta {
   font-size: 0.75rem;
   color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .main {
@@ -179,7 +196,8 @@
 
 .topbar {
   height: var(--op-header-h);
-  background: var(--op-surface);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--op-border);
   padding: 0 24px;
   display: flex;
@@ -200,6 +218,11 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
+}
+
+.breadcrumbSep {
+  color: #cbd5e1;
+  font-weight: 400;
 }
 
 .menuBtn {
@@ -226,13 +249,22 @@
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: 240px;
+  width: 280px;
   background: var(--op-surface);
   border: 1px solid var(--op-border);
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
-  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+  padding: 10px;
   z-index: 50;
+}
+
+.switcherHeading {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 2px 6px 8px;
 }
 
 .switcherGrid {
@@ -245,18 +277,30 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: 3px;
   padding: 10px;
   border-radius: 8px;
   text-decoration: none;
   color: var(--op-ink);
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: 0.8rem;
+  font-weight: 600;
   border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
 
   &:hover {
     background: var(--op-surface-alt);
     border-color: var(--op-border);
+  }
+}
+
+.switcherItemActive {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+  color: #115e59;
+
+  &:hover {
+    background: #ccfbf1;
+    border-color: #5eead4;
   }
 }
 

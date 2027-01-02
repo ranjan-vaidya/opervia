@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -19,6 +20,7 @@ import { formatCurrency, formatDateTime, ORDER_STATUS_VARIANT } from "@/lib/form
 import { ORDER_STATUS_VALUES } from "@/lib/order-constants";
 
 export default function OrdersClient({ role }) {
+  const searchParams = useSearchParams();
   const canCreate = role === "Admin" || role === "Sales";
 
   const [data, setData] = useState({
@@ -29,8 +31,17 @@ export default function OrdersClient({ role }) {
   const [error, setError] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState(() => searchParams.get("status") || "");
   const [page, setPage] = useState(1);
+
+  const urlStatus = searchParams.get("status") || "";
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setStatus(urlStatus);
+      setPage(1);
+    }, 0);
+    return () => clearTimeout(t);
+  }, [urlStatus]);
 
   const [customerModalOpen, setCustomerModalOpen] = useState(false);
   const [customerForm, setCustomerForm] = useState({
