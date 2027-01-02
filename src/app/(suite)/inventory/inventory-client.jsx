@@ -43,6 +43,15 @@ export default function InventoryClient({ role }) {
   );
   const [page, setPage] = useState(1);
 
+  const urlLowStock = searchParams.get("lowStock") === "true";
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setLowStock(urlLowStock);
+      setPage(1);
+    }, 0);
+    return () => clearTimeout(t);
+  }, [urlLowStock]);
+
   const [createOpen, setCreateOpen] = useState(false);
   const [createError, setCreateError] = useState("");
   const [creating, setCreating] = useState(false);

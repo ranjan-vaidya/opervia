@@ -34,6 +34,17 @@ export const metadata = {
   title: "Suite Home — Opervia",
 };
 
+const STATUS_BAR_CLASS = {
+  Draft: styles.barDraft,
+  Submitted: styles.barSubmitted,
+  Approved: styles.barApproved,
+  Packed: styles.barPacked,
+  Dispatched: styles.barDispatched,
+  Delivered: styles.barDelivered,
+  Rejected: styles.barRejected,
+  Cancelled: styles.barCancelled,
+};
+
 export default async function SuiteHomePage() {
   const ctx = await requireSession();
   const data = serializeDoc(await getDashboardData(ctx));
@@ -86,7 +97,7 @@ export default async function SuiteHomePage() {
 
       {/* KPI Cards */}
       <div className={styles.kpiGrid}>
-        <Card>
+        <Card className={styles.kpiCard}>
           <CardHeader className="pb-2 flex-row items-start justify-between space-y-0">
             <div>
               <CardDescription>Total Order Value</CardDescription>
@@ -104,7 +115,7 @@ export default async function SuiteHomePage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className={styles.kpiCard}>
           <CardHeader className="pb-2 flex-row items-start justify-between space-y-0">
             <div>
               <CardDescription>Pending Orders</CardDescription>
@@ -124,7 +135,7 @@ export default async function SuiteHomePage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className={styles.kpiCard}>
           <CardHeader className="pb-2 flex-row items-start justify-between space-y-0">
             <div>
               <CardDescription>Low-Stock Alerts</CardDescription>
@@ -141,7 +152,7 @@ export default async function SuiteHomePage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className={styles.kpiCard}>
           <CardHeader className="pb-2 flex-row items-start justify-between space-y-0">
             <div>
               <CardDescription>Stock On Hand</CardDescription>
@@ -189,7 +200,10 @@ export default async function SuiteHomePage() {
                     </span>
                   </div>
                   <div className={styles.barTrack}>
-                    <div className={styles.barFill} style={{ width: `${pct}%` }} />
+                    <div
+                      className={`${styles.barFill} ${STATUS_BAR_CLASS[status] || ""}`}
+                      style={{ width: `${pct}%` }}
+                    />
                   </div>
                 </div>
               );

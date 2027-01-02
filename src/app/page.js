@@ -2,13 +2,14 @@ import Link from "next/link";
 import { FiArrowRight, FiBox, FiShield, FiZap } from "react-icons/fi";
 import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default async function HomePage() {
   const session = await auth();
   const isLoggedIn = Boolean(session?.user?.id);
 
   return (
-    <main className="min-h-screen bg-[#f6f7f9] flex flex-col">
+    <main className="opervia-app min-h-screen bg-[#f6f7f9] flex flex-col">
       <header className="border-b border-slate-200 bg-white">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5 font-bold text-slate-900 tracking-tight text-lg">
@@ -21,6 +22,7 @@ export default async function HomePage() {
             <Link href="/brand" className="text-sm font-medium text-slate-600 hover:text-slate-900">
               Brand Page
             </Link>
+            <ThemeToggle />
             <Link href={isLoggedIn ? "/suite" : "/login"}>
               <Button variant="brand" size="sm">
                 {isLoggedIn ? "Open Suite" : "Sign In"}

@@ -1,0 +1,94 @@
+.timelineWrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px 0;
+
+  @media (max-width: 760px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  @media (max-width: 440px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.trackLine {
+  position: absolute;
+  top: 22px;
+  left: 8.33%;
+  right: 8.33%;
+  height: 3px;
+  background: var(--op-border);
+  border-radius: 999px;
+  z-index: 0;
+
+  @media (max-width: 760px) {
+    display: none;
+  }
+}
+
+.trackProgress {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669, #0f766e);
+  transition: width 0.35s ease;
+}
+
+.stepItem {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.stepCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 2px solid var(--op-border);
+  background: var(--op-surface);
+  color: var(--op-ink-muted);
+  transition: all 0.2s ease;
+}
+
+.stepCompleted {
+  border-color: #059669;
+  background: #059669;
+  color: #ffffff;
+}
+
+.stepCurrent {
+  border-color: var(--op-brand);
+  background: var(--op-brand-soft);
+  color: var(--op-brand);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16);
+}
+
+.stepLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--op-ink-muted);
+}
+
+.stepLabelDone {
+  color: #10b981;
+}
+
+.stepLabelCurrent {
+  color: var(--op-ink);
+}
+
+.stepSub {
+  font-size: 0.68rem;
+  color: var(--op-ink-muted);
+}

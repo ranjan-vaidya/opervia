@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import LoginForm from "./login-form";
 import styles from "./login.module.scss";
 
@@ -23,7 +24,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={`opervia-app ${styles.page}`}>
       <aside className={styles.aside}>
         <Link href="/" className={styles.brandMark}>
           <span className={styles.brandDot}>O</span>
@@ -46,7 +47,10 @@ export default async function LoginPage() {
         </div>
       </aside>
 
-      <main className={styles.formWrap}>
+      <main className={`${styles.formWrap} relative`}>
+        <div className="absolute top-5 right-5">
+          <ThemeToggle />
+        </div>
         <div className={styles.card}>
           <Card>
             <CardHeader>
